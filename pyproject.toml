@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-job-source-validation = "job_source_validation:main"
+job-source-validation = "job_source_validation.main:main"
 
 [build-system]
 requires = ["uv_build>=0.12.3,<0.13.0"]
