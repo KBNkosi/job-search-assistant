@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-API_KEY = os.getenv("JSEARCH_API_KEY")
+API_KEY = os.getenv("OPENWEBNINJA_API_KEY")
 BASE_URL = "https://api.openwebninja.com/jsearch/search"
 
 
