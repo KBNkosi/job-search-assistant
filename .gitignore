@@ -3,5 +3,3 @@
 __pycache__/
 data/
 providers/
-serpapi_response.json
-sample_response.json

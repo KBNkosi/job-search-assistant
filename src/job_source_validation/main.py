@@ -1,45 +1,55 @@
 import json
+import os
 
 import requests
+from dotenv import load_dotenv
 
-companies = {
-    "mama_money": {
-        "ats": "lever",
-        "url": "https://api.lever.co/v0/postings/mamamoney",
-        "params": {"mode": "json"},
-    },
-    "ozow": {
-        "ats": "ashby",
-        "url": "https://api.ashbyhq.com/posting-api/job-board/ozow",
-        "params": {"includeCompensation": "true"},
-    },
-    "luno": {
-        "ats": "greenhouse",
-        "url": "https://boards-api.greenhouse.io/v1/boards/luno/jobs",
-        "params": {"content": "true"},
-    },
+load_dotenv()
+
+API_KEY = os.getenv("HEADCOUNTLABS_API_KEY")
+URL = "https://api.headcountlabs.com/v1/jobs"
+
+headers = {"Authorization": f"Bearer {API_KEY}"}
+
+searches = {
+    "junior_data_analyst_sa": {
+        "title_advanced": (
+            '("data analyst" OR "BI analyst" OR '
+            '"business intelligence analyst") AND '
+            "(junior OR graduate OR intern OR trainee)"
+        ),
+        "country": "ZA",
+        "limit": 50,
+    }
 }
 
 
 def main():
-    for company, config in companies.items():
-        print(f"\nTesting {company} via {config['ats']}")
+    if not API_KEY:
+        raise ValueError("HEADCOUNTLABS_API_KEY is missing")
+
+    for name, params in searches.items():
+        print(f"\nTesting: {name}")
+
+        search_params = {**params, "currentness": "current", "include": "company"}
 
         try:
-            response = requests.get(config["url"], params=config["params"], timeout=60)
+            response = requests.get(
+                URL, headers=headers, params=search_params, timeout=100
+            )
 
             response.raise_for_status()
             result = response.json()
 
-            # Preserve each ATS response for analysis.
-            filename = f"ats_{company}_response.json"
+            filename = f"headcount_{name}_response.json"
 
             with open(filename, "w", encoding="utf-8") as file:
                 json.dump(result, file, indent=2, ensure_ascii=False)
 
-            jobs = result if isinstance(result, list) else result.get("jobs", [])
+            jobs = result.get("data", [])
 
             print(f"Jobs retrieved: {len(jobs)}")
+            print(f"More results: {bool(result.get('next_cursor'))}")
             print(f"Response saved to {filename}")
 
         except (requests.RequestException, ValueError) as error:
