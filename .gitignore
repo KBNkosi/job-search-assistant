@@ -1,6 +1,35 @@
+# Credentials and local environments
 .env
+.env.*
+*.env
+.envrc
 .venv/
+.venv.*/
+.venv-*/
+venv/
+.vscode/
 __pycache__/
-data/
-providers/
-experiments/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local backups
+.backups/
+backups/
+backup/
+.backup/
+*.bak
+
+# Investigation evidence includes private profiles and provider payloads.
+# Keep JSON private here, including responses written to the working directory.
+/experiments/job-source-validation/src/job_source_validation/data/
+/experiments/job-source-validation/**/*.json
+headcount_*_response.json
+/experiments/job-source-validation/**/cv_tailoring/*.txt
+/experiments/job-source-validation/**/cv_tailoring/*.md
+/experiments/job-source-validation/**/*.pdf
+/experiments/job-source-validation/**/*.docx
+
+# Frontend build outputs
+/frontend/node_modules/
+/frontend/dist/

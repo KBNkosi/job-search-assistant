@@ -1,0 +1,4 @@
+# Project-local settings. Merge this section if a config.toml already exists.
+# Do not override your existing security/approval settings.
+[agents]
+max_concurrent_threads_per_session = 2
