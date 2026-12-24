@@ -1,92 +1,227 @@
+
 # Job Search Assistant
 
-Job Search Assistant is an application under active development for early-career technology professionals in South Africa. It aims to help applicants decide which vacancies are worth pursuing, tailor a CV using verified experience and track applications.
+Finding a job shouldn't feel like having a second job.
 
-**Current stage · Feasibility complete · MVP planning underway**
+Job Search Assistant is an application I'm building to make job searching and applying for positions less time-consuming and more manageable, particularly for graduates and early-career technology professionals in South Africa.
 
-The Python experiments are available for review. Requirements v0.1 are approved. The architecture and first milestone await approval, and web application implementation has not started.
+The aim is to bring job discovery, personalised matching, CV tailoring and application tracking together in one place, so applicants can spend less time searching and organising and more time pursuing opportunities that are genuinely suitable for them.
 
-## The problem
+**Project status:** In development — feasibility investigation completed, MVP planning underway.
 
-A vacancy labelled “junior” can require several years of commercial experience. A remote job can exclude applicants based in South Africa. A keyword match alone gives an applicant little help with either decision.
+The Python experiments and investigation findings are available in this repository. The web application has not yet been implemented.
 
-The project separates two questions. **Am I eligible?** checks mandatory requirements and location restrictions. **How well do I fit?** considers skills, experience and preferences. An applicant should be able to see which evidence supports a recommendation and which requirements remain unclear.
+## Why I'm building this
 
-## What the experiments demonstrated
+As an early-career technology professional myself, I've experienced how cumbersome the job search process can become.
 
-### Finding vacancies beyond a single job board
+Finding opportunities often means repeatedly checking LinkedIn, Indeed, graduate recruitment platforms, company career pages and other job boards. Once you find a vacancy, you still need to read through its requirements, determine whether you qualify, tailor your CV, remember the closing date and keep track of your application.
 
-The [discovery investigation](experiments/job-source-validation/README.md) tested complementary sources. Each exposed different gaps in the available data.
+Repeating this process across multiple platforms and applications takes considerable time.
 
-| Source tested | What it added | What needs care |
-| --- | --- | --- |
-| Headcount Labs | Employer career pages and specialised vacancies beyond mainstream searches | Coverage varied with the employer and query |
-| Dedicated LinkedIn and Indeed APIs | Targeted regional searches, graduate roles and detailed job requirements | Seniority labels could mislead and some listings were old |
-| Startup.jobs | Startup vacancies and company context | Some remote roles had geographic restrictions |
-| Direct employer applicant tracking systems (ATS) | Career board retrieval through Lever, Ashby and Greenhouse | Requirements could span fields or appear in HTML |
-| JSearch and SerpApi | Broader searches across publishers | Results overlapped and structured experience data was often incomplete |
+Another frustration is the relevance of existing job alerts. A position advertised as junior may require three or more years of professional experience. A remote position may not accept applicants based in South Africa. Conventional recommendations can match your keywords without adequately considering whether you actually qualify.
 
-These findings informed the proposal to normalise results, retain source links and deduplicate vacancies before matching. Provider selection remains provisional. The tests did not establish comprehensive coverage, lower competition or permission to redistribute listings.
+This is particularly frustrating for graduates and candidates with limited commercial experience.
 
-### Evaluating matching decisions
+I also wanted to explore how applicants could discover opportunities at smaller companies and startups that might not be as visible on mainstream job boards.
 
-The [matching experiment](experiments/job-source-validation/src/job_source_validation/experiments/job_matching/run_ai_matching.py) used Groq’s API with `openai/gpt-oss-120b`. The initial development evaluation compared structured assessments for one candidate profile against manually reviewed labels on **12 vacancies**.
+Rather than building another job board, I want to build an assistant that helps applicants navigate the entire process more intelligently.
 
-| Measure | Cases | Percentage |
-| --- | ---: | ---: |
-| Eligibility agreement | 10/12 | 83.3% |
-| Suitability agreement | 3/12 | 25.0% |
-| Location compatibility agreement | 11/12 | 91.7% |
-| Application recommendation agreement | 8/12 | 66.7% |
-| Known ineligible cases recommended to skip | 4/4 | 100% |
-| Structured responses returned | 12/12 | 100% |
+## What I'm building
 
-The model returned structured output every time, but agreed on suitability in only three cases. It sometimes treated uncertain eligibility as ineligibility and gave overly conservative recommendations. Recommendation agreement fell below the **80% pilot target**.
+The planned application will help users:
 
-These results describe a small development sample. They do not establish general accuracy or performance on unseen applicants. The proposed design uses simple checks for clear conflicts, keeps uncertainty visible and presents supporting evidence for review.
+- **Discover opportunities:** Automatically collect relevant vacancies from multiple job platforms, employer career pages and specialist sources.
+- **Receive personalised alerts:** Get notified when new suitable opportunities become available, instead of manually checking multiple websites every day.
+- **Understand their eligibility:** Identify mandatory requirements, experience expectations, skill gaps and geographic restrictions.
+- **Manage their professional profile:** Maintain an editable record of their skills, experiences, projects, achievements and career goals.
+- **Tailor their CV:** Upload a master CV and generate role-specific drafts using verified candidate information.
+- **Track applications:** Keep track of application statuses, closing dates, required documents and follow-up dates.
 
-### Tailoring CVs and testing email delivery
+The application is not intended to apply for jobs automatically or invent qualifications on behalf of candidates.
 
-The [CV experiment](experiments/job-source-validation/src/job_source_validation/experiments/cv_tailoring/run_cv_tailoring.py) produced two drafts from one candidate background, one for a frontend internship and one for a graduate analytics role. The drafts emphasised different experience, but generated text could introduce unsupported claims. The proposed review step requires the applicant to verify those claims before export.
+The goal is to reduce repetitive work while keeping applicants in control of important decisions.
 
-The [email experiment](experiments/job-source-validation/src/job_source_validation/experiments/notifications/resend_email.py) confirmed receipt of a Resend test message. Scheduled digests, retries and duplicate prevention remain planned work.
+## What I've done so far
 
-## Proposed architecture
+Before building the application, I completed a feasibility investigation to understand whether the proposed features could be implemented reliably and affordably.
 
-The [architecture proposal](docs/ARCHITECTURE.md) describes a modular monolith. A FastAPI service and a scheduled worker would share Python application logic so vacancy processing can run independently of the browser.
+This involved testing external APIs, exploring vacancy data, evaluating AI-generated matching decisions, experimenting with CV tailoring and validating email delivery.
 
-| Component | Planned responsibility |
+### Job discovery
+
+I tested nine retrieval integrations across mainstream job platforms, startup-focused sources and employer recruitment systems.
+
+| Source | What I discovered |
 | --- | --- |
-| React and TypeScript | Profile editing, vacancy review and application tracking |
-| FastAPI and Python | Validate requests, coordinate matching and enforce access rules |
-| Supabase | Authentication, PostgreSQL row-level security and private CV storage |
-| Render | Host the frontend and API and schedule background processing |
-| Groq and Resend | Generate structured assessments and deliver opt-in email digests |
+| Headcount Labs | Useful for discovering vacancies directly from employer career pages and recruitment platforms |
+| LinkedIn and Indeed APIs | Access to targeted graduate, junior and regional opportunities |
+| Startup.jobs | Additional startup opportunities and company information |
+| Lever, Ashby and Greenhouse | Direct access to selected employer career boards |
+| JSearch and SerpApi | Broader searches across multiple publishers |
 
-## Development status
+The experiments highlighted several challenges:
 
-The next proposed milestone is [M1 — Foundation](docs/M1_PLAN.md). Its first acceptance test will use two synthetic accounts to verify profile creation and account isolation. Candidate profiles, discovery and matching, application tracking, CV tailoring, scheduled notifications and pilot readiness follow in later milestones.
+- Different sources can return the same vacancy.
+- A junior job title does not necessarily mean the position is suitable for a junior candidate.
+- Remote work does not automatically mean South African applicants are eligible.
+- Salaries, closing dates and experience requirements are not always available in structured fields.
+- Some listings may be outdated or geographically restricted.
 
-| Where to look | Contents |
+These findings informed the decision to combine multiple sources, normalise vacancy information and remove duplicates before assessing jobs against individual candidate profiles.
+
+Headcount Labs was particularly interesting because of its ability to discover opportunities beyond conventional job boards.
+
+Provider selection remains provisional, subject to usage permissions, operating costs and retrieval quality.
+
+### AI-assisted job matching
+
+One of the main challenges is determining whether a candidate is genuinely eligible for a position, rather than simply matching keywords between a CV and a job description.
+
+I explored rule-based filtering before testing an AI-assisted approach using Groq's API and the `openai/gpt-oss-120b` model.
+
+I prepared a benchmark using previously retrieved vacancies, a candidate profile and manually reviewed reference labels.
+
+The initial experiment evaluated 12 vacancies:
+
+| Assessment | Agreement with reference labels |
+| --- | ---: |
+| Eligibility | 10/12 — 83.3% |
+| Location compatibility | 11/12 — 91.7% |
+| Application recommendation | 8/12 — 66.7% |
+| Overall suitability | 3/12 — 25.0% |
+
+All 12 requests returned structured responses, and all four known ineligible cases received a recommendation to skip.
+
+However, the results also revealed weaknesses. The model sometimes rejected opportunities where eligibility was uncertain, and its suitability assessments were inconsistent.
+
+This was an important finding. An assistant that is too conservative could cause applicants to miss opportunities, while one that is too generous could waste their time.
+
+The planned approach combines simple filtering with AI-assisted contextual assessment, supported by explanations and visible uncertainties.
+
+The results come from a small development sample and should not be interpreted as general matching accuracy. Improving recommendation quality remains an important part of MVP development.
+
+[View the matching experiment](experiments/job-source-validation/src/job_source_validation/experiments/job_matching/run_ai_matching.py)
+
+### AI-assisted CV tailoring
+
+I tested whether AI could adapt the same candidate background for two different opportunities:
+
+- Frontend Developer Intern
+- Analytics Graduate Analyst
+
+Both experiments produced CV drafts that emphasised different skills, projects and experiences relevant to the respective positions.
+
+However, the experiments also highlighted the risk of AI introducing unsupported claims.
+
+This led to the idea of maintaining persistent candidate context alongside a master CV. Instead of relying entirely on the information contained in one document, the application will maintain additional context about the candidate's actual contributions, experiences, achievements and career direction.
+
+Users will be able to update this information as their experience and goals evolve.
+
+Generated CVs will remain editable and require user approval before export.
+
+[View the CV tailoring experiment](experiments/job-source-validation/src/job_source_validation/experiments/cv_tailoring/run_cv_tailoring.py)
+
+### Notifications and affordability
+
+I initially considered WhatsApp notifications but decided to prioritise email delivery and optional web push notifications to keep operating costs manageable.
+
+A Resend API integration successfully delivered a test email.
+
+The planned application will periodically check for new vacancies and only notify users when relevant new opportunities are available.
+
+The discovery frequency will be adjustable according to provider quotas and operating costs.
+
+[View the email notification experiment](experiments/job-source-validation/src/job_source_validation/experiments/notifications/resend_email.py)
+
+## Technology stack
+
+The investigation was implemented in Python. The following stack is proposed for the MVP.
+
+| Technology | Purpose |
 | --- | --- |
-| [Feasibility report](experiments/job-source-validation/README.md) | Methods, findings, limitations and decision log |
-| [Python experiments](experiments/job-source-validation/src/job_source_validation/) | Discovery, matching, CV and notification scripts |
-| [MVP requirements](docs/MVP_REQUIREMENTS.md) | Approved scope and acceptance criteria |
-| [Task ledger](TASKS.md) and [development workflow](docs/DEVELOPMENT_WORKFLOW.md) | Milestones, verification evidence and review process |
-| [Backend](backend/), [frontend](frontend/) and [Supabase](supabase/) | Placeholders for application development |
+| Python | Data processing and application logic |
+| FastAPI | Backend API |
+| React and TypeScript | Web application |
+| Supabase / PostgreSQL | Authentication, database and private document storage |
+| Groq | AI-assisted matching and CV tailoring |
+| Resend | Email notifications |
+| Render | Application hosting and scheduled processing |
+| Firebase Cloud Messaging | Optional browser push notifications |
 
-## Check the experimental environment
+The proposed architecture is designed to keep infrastructure costs low while supporting multiple users and protecting their private information.
 
-From the repository root in PowerShell, use Python 3.13 and uv. The following commands install the locked dependencies and verify imports. They require no API credentials and run no live experiments.
+[Read the proposed architecture](docs/ARCHITECTURE.md)
+
+## Development approach
+
+I'm developing this project using an AI-assisted engineering workflow with defined responsibilities for planning, implementation, design, code review, testing, security and deployment.
+
+The aim is not simply to generate working code, but to understand the technical decisions, evaluate AI-generated implementations and maintain control over the development process.
+
+Features will be developed incrementally, with independent review and testing before acceptance.
+
+## Development roadmap
+
+| Milestone | Status |
+| --- | --- |
+| Feasibility investigation | Complete |
+| MVP requirements | Approved |
+| Technical architecture | Proposed |
+| Application foundation and authentication | Planned |
+| Candidate profiles and master CV management | Planned |
+| Automated job discovery and matching | Planned |
+| Application tracking and CV tailoring | Planned |
+| Scheduled processing and notifications | Planned |
+| Pilot testing and deployment | Planned |
+
+The initial pilot is intended for approximately 5–10 early-career technology professionals.
+
+## Repository structure
+
+```text
+job-search-assistant/
+├── experiments/
+│   └── job-source-validation/  # Feasibility experiments
+├── docs/                      # Requirements and technical planning
+├── backend/                   # Planned FastAPI backend
+├── frontend/                  # Planned React application
+└── supabase/                  # Planned database configuration
+```
+
+## Running the experiments
+
+The experimental project uses Python 3.13 and `uv`.
+
+From the repository root:
 
 ```powershell
 Set-Location .\experiments\job-source-validation
 uv sync --locked
+```
+
+Verify the environment:
+
+```powershell
 uv run --no-sync python -c "import requests, dotenv, job_source_validation; print('Imports OK')"
 ```
 
-## Privacy and reproducibility
+These commands verify the experimental environment without executing live API requests.
 
-The current branch excludes credentials, personal profiles, CVs, raw provider responses and generated assessments. The report includes aggregate results. Reproducing the original benchmark requires private inputs that are omitted from a fresh clone.
+Individual experiments may require API credentials and private input files. Review the relevant scripts before running them.
 
-Some scripts can consume API quotas, send email, print provider responses or overwrite local results. Review each script before running it and keep experiment credentials in the local `.env` file.
+Personal candidate information, CVs, API credentials, raw provider responses and private benchmark data are excluded from the current repository history. Aggregate findings are included for technical review, but reproducing the original benchmark requires private inputs.
+
+## Project documentation
+
+- [Detailed feasibility investigation](experiments/job-source-validation/README.md)
+- [Experimental Python source code](experiments/job-source-validation/src/job_source_validation)
+- [MVP requirements](docs/MVP_REQUIREMENTS.md)
+- [Proposed technical architecture](docs/ARCHITECTURE.md)
+- [Foundation implementation plan](docs/M1_PLAN.md)
+- [Development workflow](docs/DEVELOPMENT_WORKFLOW.md)
+- [Development progress](TASKS.md)
+
+---
+
+This is an ongoing project driven by a problem I've experienced personally. My goal is to build something that is not only technically interesting, but genuinely useful to people navigating the challenges of finding their first or next career opportunity.
