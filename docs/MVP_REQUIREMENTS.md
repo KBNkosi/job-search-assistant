@@ -1,7 +1,7 @@
 # Job Search Assistant — MVP Requirements Specification
 
-**Version:** 0.1 (proposed baseline)  
-**Status:** Ready for review before implementation  
+**Version:** 0.1<br>
+**Status:** Approved requirements baseline. Architecture and M1 await approval.<br>
 **Prepared:** 21 December 2026  
 **Scope:** Invite-only pilot for approximately 5–10 early-career technology job seekers in South Africa
 
@@ -215,4 +215,4 @@ Implement and test each milestone as a working vertical slice. Prefer small comm
 
 ## 10. Next action
 
-Review and approve this baseline, then produce the detailed architecture and M1 implementation plan (repository structure, initial schema, authentication strategy, security policies and acceptance tests). The feasibility phase is closed; only investigate concrete blockers that arise during implementation.
+Review the [architecture proposal](ARCHITECTURE.md) and [M1 implementation plan](M1_PLAN.md). Both require owner approval before implementation. The feasibility phase is closed. Only investigate concrete blockers that arise during implementation. See the [task ledger](../TASKS.md) for development status and outstanding publication privacy concerns.
