@@ -39,7 +39,7 @@ After code: explain execution/data flow, important functions/classes and imports
 
 ## Context and progress
 
-Use `docs/MVP_REQUIREMENTS.md` as the approved-scope baseline once reviewed by owner. Create `docs/ARCHITECTURE.md` during architecture planning, and `docs/DESIGN_GUIDELINES.md` when frontend design begins. Do not assume missing documents are approved. `TASKS.md` tracks current milestone; use `docs/TASK_TEMPLATE.md` for material work items. Avoid duplicating details across documents. Store only approved decisions and concise evidence, never secrets or real CV contents.
+Use `docs/MVP_REQUIREMENTS.md` as the approved-scope baseline once reviewed by owner. Create `docs/ARCHITECTURE.md` during architecture planning, and `docs/DESIGN_SYSTEM.md` after the owner accepts the frontend design. Do not assume missing documents are approved. `TASKS.md` tracks current milestone; use `docs/TASK_TEMPLATE.md` for material work items. Avoid duplicating details across documents. Store only approved decisions and concise evidence, never secrets or real CV contents.
 
 ## Security configuration caveat
 

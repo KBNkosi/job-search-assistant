@@ -7,7 +7,7 @@ Job Search Assistant is an application I'm building to make job searching and ap
 
 The aim is to bring job discovery, personalised matching, CV tailoring and application tracking together in one place, so applicants can spend less time searching and organising and more time pursuing opportunities that are genuinely suitable for them.
 
-**Project status:** In development — feasibility investigation completed, MVP planning underway.
+**Project status:** In development — feasibility investigation completed, architecture, M1 plan and frontend design approved. M1 implementation has not started.
 
 The Python experiments and investigation findings are available in this repository. The web application has not yet been implemented.
 
@@ -136,7 +136,7 @@ The discovery frequency will be adjustable according to provider quotas and oper
 
 ## Technology stack
 
-The investigation was implemented in Python. The following stack is proposed for the MVP.
+The investigation was implemented in Python. The following stack is planned under the approved MVP architecture.
 
 | Technology | Purpose |
 | --- | --- |
@@ -149,9 +149,9 @@ The investigation was implemented in Python. The following stack is proposed for
 | Render | Application hosting and scheduled processing |
 | Firebase Cloud Messaging | Optional browser push notifications |
 
-The proposed architecture is designed to keep infrastructure costs low while supporting multiple users and protecting their private information.
+The approved architecture is designed to keep infrastructure costs low while supporting multiple users and protecting their private information.
 
-[Read the proposed architecture](docs/ARCHITECTURE.md)
+[Read the approved architecture](docs/ARCHITECTURE.md)
 
 ## Development approach
 
@@ -167,7 +167,7 @@ Features will be developed incrementally, with independent review and testing be
 | --- | --- |
 | Feasibility investigation | Complete |
 | MVP requirements | Approved |
-| Technical architecture | Proposed |
+| Technical architecture | Approved |
 | Application foundation and authentication | Planned |
 | Candidate profiles and master CV management | Planned |
 | Automated job discovery and matching | Planned |
@@ -217,7 +217,7 @@ Personal candidate information, CVs, API credentials, raw provider responses and
 - [Detailed feasibility investigation](experiments/job-source-validation/README.md)
 - [Experimental Python source code](experiments/job-source-validation/src/job_source_validation)
 - [MVP requirements](docs/MVP_REQUIREMENTS.md)
-- [Proposed technical architecture](docs/ARCHITECTURE.md)
+- [Approved technical architecture](docs/ARCHITECTURE.md)
 - [Foundation implementation plan](docs/M1_PLAN.md)
 - [Development workflow](docs/DEVELOPMENT_WORKFLOW.md)
 - [Development progress](TASKS.md)

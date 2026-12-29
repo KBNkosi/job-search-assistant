@@ -2,7 +2,7 @@
 
 ## Project authority
 
-- Read `docs/MVP_REQUIREMENTS.md`, `docs/DEVELOPMENT_WORKFLOW.md`, and `TASKS.md` before starting a milestone or feature. For existing implementations, inspect relevant files and tests first. Use approved `docs/ARCHITECTURE.md`, ADRs and `docs/DESIGN_GUIDELINES.md` when they exist; do not invent approval or architecture.
+- Read `docs/MVP_REQUIREMENTS.md`, `docs/DEVELOPMENT_WORKFLOW.md`, and `TASKS.md` before starting a milestone or feature. For existing implementations, inspect relevant files and tests first. Use approved `docs/ARCHITECTURE.md`, ADRs and `docs/DESIGN_SYSTEM.md` when they exist; do not invent approval or architecture.
 - The owner (Kenny) approves requirements, architecture, implementation plans, material scope changes and release decisions. The primary Codex session coordinates; named subagents perform bounded work.
 - Scope: invite-only low-cost web MVP, React/TypeScript, FastAPI/Python, Supabase, Render, Groq, Resend; web push and PDF export are P1. Refer to requirements for details. Do not reopen feasibility research unless a concrete blocker requires it.
 - Preserve `experiments/` as evidence. Do not treat prototype code, personal CVs, credentials, benchmark labels or generated artifacts as automatically suitable for production.

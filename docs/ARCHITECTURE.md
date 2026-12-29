@@ -1,6 +1,6 @@
-# Job Search Assistant technical architecture proposal v0.1
+# Job Search Assistant technical architecture v0.1
 
-**Proposed for Kenny's review.** Only [MVP requirements v0.1](MVP_REQUIREMENTS.md) are approved. The stack below follows that baseline. Design choices, [M1 plan](M1_PLAN.md), implementation and release await approval. Later entities describe responsibilities, not a request to build their tables now.
+**Approved by Kenny** with the [session and CV version decisions](decisions/ADR-001-sessions-and-cv-versions.md). The [M1 plan](M1_PLAN.md) is approved. Frontend design, implementation start and release remain separate decisions. Later entities describe future responsibilities.
 
 ## One application, two Python entry points
 
@@ -14,7 +14,7 @@
 
 Sharing a Python package keeps validation and quota rules consistent. Separate processes allow independent schedules and credentials. A database queue avoids another paid service but requires careful locking and recovery. Reconsider only if measured backlog exceeds the pilot's processing window despite available quotas.
 
-### Proposed repository
+### Repository layout
 
 | Path | Contents |
 |---|---|
@@ -24,13 +24,13 @@ Sharing a Python package keeps validation and quota rules consistent. Separate p
 | `supabase/` | Local configuration, ordered SQL migrations, access policies and local fixture instructions |
 | `docs/`, `TASKS.md` | Proposals, approved decisions, verification evidence, operating procedures and status |
 
-The inspected workspace contains setup documents and agent definitions only. Preserve any existing experiments separately. Do not import prototype data or credentials. Start with one API client and explicit schemas. Add code generation only if contract drift becomes a recurring issue.
+Keep the independent feasibility project under `experiments/` separate from the application. Do not import prototype data or credentials. Start with one API client and explicit schemas. Add code generation only if contract drift becomes a recurring issue.
 
 ## Identity and data access
 
 **AUTH-01/02, NFR-03/04.** The owner admits specific Auth UUIDs. Disable public registration, anonymous access and unused identity providers. Use pre-created synthetic password accounts locally. Before peer access, verify an owner-issued invitation and password setup/recovery flow with exact redirect allowlists, expiring links and no shared passwords. A valid identity alone grants no profile access.
 
-1. The browser signs in with Supabase Auth using a publishable key. Keep sessions in memory, disable persistent storage and URL session detection in M1. Reload requires sign-in. This reduces shared-device exposure but scripts running in the page can still read live tokens. Render text as text, restrict script sources and avoid third-party scripts.
+1. The browser signs in with Supabase Auth using a publishable key. During local M1 only, keep sessions in memory and disable persistent storage and URL session detection. Reload requires sign-in. Before onboarding any pilot user, design, review and verify secure persistent sessions, including expiry, sign-out, revocation and account switching. This reduces shared-device exposure but scripts running in the page can still read live tokens. Render text as text, restrict script sources and avoid third-party scripts.
 2. FastAPI sends the bearer token to Supabase Auth's user endpoint for validation on each protected request. Use the verified user ID only. Query active membership with that same bearer token. Fail closed if verification or lookup fails. This adds network latency but avoids managing signing keys or trusting decoded claims.
 3. Use request-local authorization headers and a publishable key for PostgREST. Never share mutable user sessions across requests. Row-level security (RLS) applies even when callers bypass FastAPI and call Supabase directly. Therefore database constraints and policies must enforce all security-critical rules. Protect privileged workflows behind restricted database functions or unexposed tables.
 4. On sign-out invalidate refresh access, clear local state even on failure and discard late responses. An already issued access token may outlive sign-out until expiry. Use a short tested lifetime and disable membership for immediate denial of subsequent protected data requests. Recheck membership at each data operation. Keep private responses out of caches.
@@ -48,7 +48,7 @@ Use UUID primary keys, foreign keys and database constraints. Use UTC timestamps
 | Job → many source records and job versions | JOB-01–06. Shared authorised metadata only. Unique provider plus source ID where known. Canonical links and conservative matching avoid false merges. Preserve provenance, last seen and explicit closure. |
 | Profile version × job version → assessment | MATCH-01–06. Unique owner, job and version combination. Store model, prompt revision, evidence, uncertainties, status and usage. Explicit refresh updates the same assessment with attempt history. |
 | Owner + job → application → required documents and optional tailored CV reference | TRACK-01–05. One tracker record per pair. Separate saved state from application status. Store notes, deadline and follow-up independently. |
-| Owner → tailored versions → master, context and job versions | CV-02–06. Preserve draft, evidence, warnings and explicit approval. Edits invalidate approval. Generate DOCX from the approved version, add PDF in P1. |
+| Owner → tailored versions → master, context and job versions | CV-02–06. Each tailored CV version must reference the exact master CV, candidate context and job posting versions used to generate it. Preserve those links when newer inputs arrive. Preserve draft, evidence, warnings and explicit approval. Edits invalidate approval. Generate DOCX from the approved version, add PDF in P1. |
 | Owner → preferences, subscriptions and digest deliveries | NOT-01–05. Track attempts, delivery IDs and unique digest items per owner, channel and unchanged assessment. |
 | Run → work items and attempts, usage counters by provider and window | SCHED-01/02, NFR-01/02/08. Persist leases, due times, retries and quota reservations. Keep operational tables private. |
 

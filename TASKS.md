@@ -1,10 +1,10 @@
 # MVP task ledger
 
-Kenny approved the [MVP requirements](docs/MVP_REQUIREMENTS.md) version 0.1 as the baseline. This approval covers requirements only. No implementation milestone is marked complete. Prototype investigations preceded this ledger.
+Kenny approved the [MVP requirements](docs/MVP_REQUIREMENTS.md) version 0.1 as the baseline. Kenny also approved the technical architecture and M1 plan with [two clarifications](docs/decisions/ADR-001-sessions-and-cv-versions.md). No implementation milestone is marked complete. Prototype investigations preceded this ledger.
 
 | Milestone | State | Completion gate |
 |---|---|---|
-| M1 — Foundation | Architecture and plan proposed, awaiting Kenny's approval | Local app, migration/auth and two isolated test accounts with a minimal profile |
+| M1 — Foundation | Plan and frontend design approved. Implementation not started | Local app, migration/auth and two isolated test accounts with a minimal profile |
 | M2 — Candidate context | Not started | Editable confirmed evidence, private master CV, versioning |
 | M3 — Discovery and matching | Not started | One real authorised ingestion, deduplication and evidence-based personalised matching |
 | M4 — Applications and tailoring | Not started | Save job, review/edit/export tailored CV, track application and dates |
@@ -13,9 +13,9 @@ Kenny approved the [MVP requirements](docs/MVP_REQUIREMENTS.md) version 0.1 as t
 
 ## Current development status
 
-Feasibility is complete. The application is in active development at the planning stage. Review [the architecture proposal](docs/ARCHITECTURE.md) and [M1 implementation plan](docs/M1_PLAN.md) before implementation. Both await Kenny's approval. No M1 code or runtime checks have been completed.
+Feasibility is complete. The [architecture](docs/ARCHITECTURE.md) and [M1 plan](docs/M1_PLAN.md) are approved. Kenny completed the [frontend design checkpoint](docs/M1_PLAN.md#frontend-design-approval-checkpoint) by approving Option 1 with the dashboard styling from Option 3. The [design system](docs/DESIGN_SYSTEM.md) records the decision. M1 remains limited to sign-in, profile setup and a minimal dashboard with an editable display name and sign-out. Await separate authorisation before starting implementation. No M1 implementation or runtime testing has started.
 
-During M1, verify database policies with synthetic accounts independently of FastAPI. Cover direct Data API access, revoked membership and residual access-token lifetime. The workspace observations in the proposals predate repository integration.
+During M1, verify database policies with synthetic accounts independently of FastAPI. Cover direct Data API access, revoked membership and residual access-token lifetime.
 
 ## Completed repository preparation
 

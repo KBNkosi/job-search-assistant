@@ -1,14 +1,22 @@
-# M1 — Local foundation and account isolation proposal v0.1
+# M1 — Local foundation and account isolation v0.1
 
-**Proposed. Kenny approved requirements v0.1 only.** Approve [architecture](ARCHITECTURE.md) and this plan before implementation. No implementation, test results or feature acceptance are implied.
+**Plan approved by Kenny** with the [architecture clarifications](decisions/ADR-001-sessions-and-cv-versions.md). Implementation has not started. Kenny approved the [frontend design system](DESIGN_SYSTEM.md) separately.
 
 **Goal.** Two admitted synthetic users can sign in, create and edit their own display name, return to a minimal dashboard and sign out without exposing each other's data. Covers AUTH-01 for M1 resources, admission under AUTH-02, NFR-03/07 and relevant NFR-04/09 checks. A display name exercises persistence without collecting career history. CTX-01–04, actual peer invitations and deletion operations, CVs, jobs, worker, provider calls and deployment remain outside M1. AUTH-02 stays open until deletion is operational.
 
-## Proposed implementation order
+## Frontend design approval checkpoint
+
+Kenny approved the sign-in, profile setup and minimal dashboard direction (AUTH-01/02, NFR-07). The following criteria apply during implementation and verification.
+
+- Review the layout on narrow and wide screens, keyboard focus, visible sign-out, readable contrast and how loading, empty, error and confirmed success states work.
+- Keep setup to one display name. Show it only after confirming access and an absent profile. Use the dashboard to view or edit the name. Future opportunities, deadlines and AI explanations are illustrative only.
+- Follow the [approved design system](DESIGN_SYSTEM.md) linked from the [task ledger](../TASKS.md). Obtain implementation authorisation before building.
+
+## Implementation order
 
 ### 1. Confirm workspace and establish a local environment
 
-- Verify the actual application repository, branch, working changes, manifests, experiments and existing tests before writing. This starter has no visible Git metadata or application tree. Resolve destination conflicts with Kenny. Never initialise a replacement repository silently.
+- Verify the actual application repository, branch, working changes, manifests, experiments and existing tests before writing. Resolve destination conflicts with Kenny. Never initialise a replacement repository silently.
 - Reuse existing tooling if present. Otherwise propose `backend/pyproject.toml` and `uv.lock` for Python, `frontend/package.json` and npm lockfile for React/TypeScript with Vite, and Supabase CLI with a local container runtime for real Auth and PostgreSQL policy tests. Pin compatible releases and record prerequisites. Confirm local resources and available ports. If containers are unavailable, report integration tests blocked. Never substitute a hosted project automatically.
 - Add `.gitignore`, safe `.env.example` files, `supabase/config.toml` and a README with local setup, test, debugging and teardown instructions. Browser config contains only API origin, local Supabase URL and publishable key. Backend adds exact allowed frontend origin and timeouts. Validate config at startup. Guard fixture setup and integration tests against nonlocal endpoints.
 
@@ -42,9 +50,9 @@ Membership can change between admission and a profile query. Recheck admission b
 
 ### 4. Connect the dashboard
 
-- `frontend/src/App.tsx` controls auth/loading/error/dashboard states. `auth.ts` uses Supabase JS for password sign-in, memory-only token refresh and sign-out. `api.ts` attaches the current access token and maps safe responses. `ProfileForm.tsx` handles the single labelled field. Add minimal responsive CSS. No router or global state library required.
+- `frontend/src/App.tsx` controls auth/loading/error/dashboard states. `auth.ts` uses Supabase JS for password sign-in, local M1 memory-only token refresh and sign-out. `api.ts` attaches the current access token and maps safe responses. `ProfileForm.tsx` handles the single labelled field. Add minimal responsive CSS. No router or global state library required.
 - Show invite-only access instructions and a generic sign-in failure without disclosing account existence. Resolve admission before private content. Show an account indicator and visible sign-out. Offer creation only after confirmed absence. Preserve edits for same-session recoverable failures, prevent double submission and announce persisted success.
-- On session loss, admission denial or account change clear profile, drafts and pending requests. Ignore late responses from a previous session. Distinguish temporary service errors from a new account. On refresh require sign-in again, then retrieve the saved profile. Verify keyboard navigation, focus, linked errors and announced status at 320px and desktop.
+- On session loss, admission denial or account change clear profile, drafts and pending requests. Ignore late responses from a previous session. Distinguish temporary service errors from a new account. During local M1, require sign-in after refresh, then retrieve the saved profile. Secure persistent sessions must be reviewed and tested before pilot onboarding. Verify keyboard navigation, focus, linked errors and announced status at 320px and desktop.
 
 ## Evidence required for acceptance
 
