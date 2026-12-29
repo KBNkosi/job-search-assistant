@@ -7,7 +7,7 @@ Job Search Assistant is an application I'm building to make job searching and ap
 
 The aim is to bring job discovery, personalised matching, CV tailoring and application tracking together in one place, so applicants can spend less time searching and organising and more time pursuing opportunities that are genuinely suitable for them.
 
-**Project status:** In development — feasibility investigation completed, architecture, M1 plan and frontend design approved. M1 implementation has not started.
+**Project status:** In development — feasibility investigation completed, architecture, M1 plan and frontend design approved. M1 development environment setup is complete.
 
 The Python experiments and investigation findings are available in this repository. The web application has not yet been implemented.
 
@@ -168,7 +168,7 @@ Features will be developed incrementally, with independent review and testing be
 | Feasibility investigation | Complete |
 | MVP requirements | Approved |
 | Technical architecture | Approved |
-| Application foundation and authentication | Planned |
+| Application foundation and authentication | Development environment ready. Authentication pending |
 | Candidate profiles and master CV management | Planned |
 | Automated job discovery and matching | Planned |
 | Application tracking and CV tailoring | Planned |
@@ -188,6 +188,10 @@ job-search-assistant/
 ├── frontend/                  # Planned React application
 └── supabase/                  # Planned database configuration
 ```
+
+## Local development
+
+Follow the [M1 setup guide](docs/LOCAL_DEVELOPMENT.md) to install locked dependencies and run offline configuration tests. React and FastAPI run locally during development, with a dedicated Supabase Free project for Auth and PostgreSQL. The web application and authentication are not implemented yet.
 
 ## Running the experiments
 

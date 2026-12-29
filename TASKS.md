@@ -4,7 +4,7 @@ Kenny approved the [MVP requirements](docs/MVP_REQUIREMENTS.md) version 0.1 as t
 
 | Milestone | State | Completion gate |
 |---|---|---|
-| M1 — Foundation | Plan and frontend design approved. Implementation not started | Local app, migration/auth and two isolated test accounts with a minimal profile |
+| M1 — Foundation | Step 1 approved. Step 2 pending approval | Local app, migration/auth and two isolated test accounts with a minimal profile |
 | M2 — Candidate context | Not started | Editable confirmed evidence, private master CV, versioning |
 | M3 — Discovery and matching | Not started | One real authorised ingestion, deduplication and evidence-based personalised matching |
 | M4 — Applications and tailoring | Not started | Save job, review/edit/export tailored CV, track application and dates |
@@ -13,7 +13,13 @@ Kenny approved the [MVP requirements](docs/MVP_REQUIREMENTS.md) version 0.1 as t
 
 ## Current development status
 
-Feasibility is complete. The [architecture](docs/ARCHITECTURE.md) and [M1 plan](docs/M1_PLAN.md) are approved. Kenny completed the [frontend design checkpoint](docs/M1_PLAN.md#frontend-design-approval-checkpoint) by approving Option 1 with the dashboard styling from Option 3. The [design system](docs/DESIGN_SYSTEM.md) records the decision. M1 remains limited to sign-in, profile setup and a minimal dashboard with an editable display name and sign-out. Await separate authorisation before starting implementation. No M1 implementation or runtime testing has started.
+Feasibility is complete. The [architecture](docs/ARCHITECTURE.md) and [M1 plan](docs/M1_PLAN.md) are approved. Kenny completed the [frontend design checkpoint](docs/M1_PLAN.md#frontend-design-approval-checkpoint) by approving Option 1 with the dashboard styling from Option 3. The [design system](docs/DESIGN_SYSTEM.md) records the decision. M1 remains limited to sign-in, profile setup and a minimal dashboard with an editable display name and sign-out. Kenny authorised Step 1 only. Stop for review before Step 2.
+
+### M1 Step 1 — Local environment
+
+- [Setup and verification](docs/LOCAL_DEVELOPMENT.md) uses local app processes and a dedicated, owner-confirmed Supabase Free project under [ADR-002](docs/decisions/ADR-002-hosted-development.md). Only synthetic test data is allowed (NFR-03, NFR-09).
+- Passed 21 backend and 15 frontend tests, TypeScript checking and Vite configuration verification. Both validators enforce the same approved project. Independent review found no blocking issues.
+- A read-only Auth settings check returned HTTP 200. Public signup was enabled. Disable it and verify denial in Step 2 before creating test accounts. No hosted settings changed. Migrations, sign-in and isolation remain unverified.
 
 During M1, verify database policies with synthetic accounts independently of FastAPI. Cover direct Data API access, revoked membership and residual access-token lifetime.
 

@@ -1,0 +1,23 @@
+[project]
+name = "job-search-assistant-backend"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi==0.170.1",
+    "httpx==0.29.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "uvicorn==0.58.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+]

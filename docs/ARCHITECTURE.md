@@ -14,28 +14,32 @@
 
 Sharing a Python package keeps validation and quota rules consistent. Separate processes allow independent schedules and credentials. A database queue avoids another paid service but requires careful locking and recovery. Reconsider only if measured backlog exceeds the pilot's processing window despite available quotas.
 
+### Development environment
+
+[ADR-002](decisions/ADR-002-hosted-development.md) designates a separate hosted Supabase Free project for development. The browser and API still run on loopback. Both require the exact development origin from an independently approved project reference. Production must use a separate environment. Keep tests synthetic and migrations in source control. See the [setup guide](LOCAL_DEVELOPMENT.md).
+
 ### Repository layout
 
 | Path | Contents |
 |---|---|
 | `frontend/src/` | App shell, auth session, typed API client and feature screens with colocated component tests |
 | `backend/app/` | FastAPI entry point and settings, request authentication and small feature modules. Add provider adapters and a worker entry point when needed. |
-| `backend/tests/` | Unit, API and local Supabase integration tests with synthetic fixtures |
-| `supabase/` | Local configuration, ordered SQL migrations, access policies and local fixture instructions |
+| `backend/tests/` | Unit, API and hosted development integration tests with synthetic fixtures |
+| `supabase/` | CLI configuration, ordered SQL migrations, access policies and synthetic fixture instructions |
 | `docs/`, `TASKS.md` | Proposals, approved decisions, verification evidence, operating procedures and status |
 
 Keep the independent feasibility project under `experiments/` separate from the application. Do not import prototype data or credentials. Start with one API client and explicit schemas. Add code generation only if contract drift becomes a recurring issue.
 
 ## Identity and data access
 
-**AUTH-01/02, NFR-03/04.** The owner admits specific Auth UUIDs. Disable public registration, anonymous access and unused identity providers. Use pre-created synthetic password accounts locally. Before peer access, verify an owner-issued invitation and password setup/recovery flow with exact redirect allowlists, expiring links and no shared passwords. A valid identity alone grants no profile access.
+**AUTH-01/02, NFR-03/04.** The owner admits specific Auth UUIDs. Disable public registration, anonymous access and unused identity providers. Use pre-created synthetic password accounts in the dedicated development project. Before peer access, verify an owner-issued invitation and password setup/recovery flow with exact redirect allowlists, expiring links and no shared passwords. A valid identity alone grants no profile access.
 
 1. The browser signs in with Supabase Auth using a publishable key. During local M1 only, keep sessions in memory and disable persistent storage and URL session detection. Reload requires sign-in. Before onboarding any pilot user, design, review and verify secure persistent sessions, including expiry, sign-out, revocation and account switching. This reduces shared-device exposure but scripts running in the page can still read live tokens. Render text as text, restrict script sources and avoid third-party scripts.
 2. FastAPI sends the bearer token to Supabase Auth's user endpoint for validation on each protected request. Use the verified user ID only. Query active membership with that same bearer token. Fail closed if verification or lookup fails. This adds network latency but avoids managing signing keys or trusting decoded claims.
 3. Use request-local authorization headers and a publishable key for PostgREST. Never share mutable user sessions across requests. Row-level security (RLS) applies even when callers bypass FastAPI and call Supabase directly. Therefore database constraints and policies must enforce all security-critical rules. Protect privileged workflows behind restricted database functions or unexposed tables.
 4. On sign-out invalidate refresh access, clear local state even on failure and discard late responses. An already issued access token may outlive sign-out until expiry. Use a short tested lifetime and disable membership for immediate denial of subsequent protected data requests. Recheck membership at each data operation. Keep private responses out of caches.
 
-Review the Supabase guidance on [Data API security](https://supabase.com/docs/guides/api/securing-your-api) and [session lifetimes](https://supabase.com/docs/guides/auth/sessions) when validating the local configuration.
+Review the Supabase guidance on [Data API security](https://supabase.com/docs/guides/api/securing-your-api) and [session lifetimes](https://supabase.com/docs/guides/auth/sessions) when validating the development configuration.
 
 ### Logical data model
 

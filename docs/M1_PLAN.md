@@ -1,6 +1,6 @@
 # M1 — Local foundation and account isolation v0.1
 
-**Plan approved by Kenny** with the [architecture clarifications](decisions/ADR-001-sessions-and-cv-versions.md). Implementation has not started. Kenny approved the [frontend design system](DESIGN_SYSTEM.md) separately.
+**Plan approved by Kenny** with the [architecture clarifications](decisions/ADR-001-sessions-and-cv-versions.md). Step 1 is complete and approved. Step 2 awaits approval. See the [local setup guide](LOCAL_DEVELOPMENT.md). Kenny approved the [frontend design system](DESIGN_SYSTEM.md) separately.
 
 **Goal.** Two admitted synthetic users can sign in, create and edit their own display name, return to a minimal dashboard and sign out without exposing each other's data. Covers AUTH-01 for M1 resources, admission under AUTH-02, NFR-03/07 and relevant NFR-04/09 checks. A display name exercises persistence without collecting career history. CTX-01–04, actual peer invitations and deletion operations, CVs, jobs, worker, provider calls and deployment remain outside M1. AUTH-02 stays open until deletion is operational.
 
@@ -17,8 +17,8 @@ Kenny approved the sign-in, profile setup and minimal dashboard direction (AUTH-
 ### 1. Confirm workspace and establish a local environment
 
 - Verify the actual application repository, branch, working changes, manifests, experiments and existing tests before writing. Resolve destination conflicts with Kenny. Never initialise a replacement repository silently.
-- Reuse existing tooling if present. Otherwise propose `backend/pyproject.toml` and `uv.lock` for Python, `frontend/package.json` and npm lockfile for React/TypeScript with Vite, and Supabase CLI with a local container runtime for real Auth and PostgreSQL policy tests. Pin compatible releases and record prerequisites. Confirm local resources and available ports. If containers are unavailable, report integration tests blocked. Never substitute a hosted project automatically.
-- Add `.gitignore`, safe `.env.example` files, `supabase/config.toml` and a README with local setup, test, debugging and teardown instructions. Browser config contains only API origin, local Supabase URL and publishable key. Backend adds exact allowed frontend origin and timeouts. Validate config at startup. Guard fixture setup and integration tests against nonlocal endpoints.
+- Pin Python dependencies with uv and React/TypeScript, Vite and the Supabase CLI with npm. Confirm local prerequisites and ports. Use the owner-approved dedicated Supabase Free development project for Auth and PostgreSQL under [ADR-002](decisions/ADR-002-hosted-development.md). No Docker required.
+- Maintain ignored settings, safe templates, CLI configuration and a setup guide. Validate settings before use. Allow only the exact HTTPS project URL matching the independent development reference. Keep API and frontend origins on loopback, enforce backend timeouts and expose only API origin, Supabase URL and publishable key to the browser. Verify offline with synthetic fixtures and separately confirm hosted Auth settings read-only with owner approval.
 
 ### 2. Enforce admission and isolation in PostgreSQL
 
@@ -31,7 +31,7 @@ Create `supabase/migrations/<timestamp>_foundation.sql`. Use the exposed schema 
 
 For profiles require both `user_id = auth.uid()` and existence of the caller's active membership for SELECT, INSERT checks and UPDATE old/new checks. Membership's own policy uses only identity and active flag, avoiding recursion. Keep membership revocation independent of profile deletion. Decline unauthenticated access even through direct REST. No automatically created profile on signup.
 
-Disable public signup, anonymous sign-ins and unused providers. Document a repeatable local fixture procedure using trusted local tooling, generated credentials kept out of source and logs, two active accounts A/B and one authenticated unadmitted C. No real email. Verify direct sign-up denial and policy tests before adding UI.
+Disable public signup, anonymous sign-ins and unused providers. Before any writes, independently verify the development target for migrations, fixtures and integration tests. Reject other projects and redirects. Document a repeatable synthetic fixture procedure using trusted local tooling, generated credentials kept out of source and logs, two active accounts A/B and one authenticated unadmitted C. No real email. Verify direct sign-up denial and policy tests before adding UI.
 
 ### 3. Add the smallest protected API
 
@@ -58,11 +58,11 @@ Membership can change between admission and a profile query. Recheck admission b
 
 | Check | Expected evidence |
 |---|---|
-| Local migration and direct Supabase tests | Fresh local database applies migration. Anonymous, public registration and C denied. A cannot read or alter B, forge ownership, delete rows or grant membership. Verify B remains unchanged even if denied requests return empty results. Disable A while retaining its issued token and retest direct reads and writes. |
-| `backend/tests/` with pytest and HTTPX mocks plus local integration | Missing, invalid and expired tokens, Auth outage, admission failure, duplicate creation, empty or oversized name, owner injection, concurrent A/B requests and failed writes. Inspect responses and captured logs for synthetic canaries including rejected inputs. |
+| Development migration and direct Supabase tests | After separate approval, apply the reviewed migration to the dedicated development database. Anonymous, public registration and C denied. A cannot read or alter B, forge ownership, delete rows or grant membership. Verify B remains unchanged even if denied requests return empty results. Disable A while retaining its issued token and retest direct reads and writes. |
+| `backend/tests/` with pytest and HTTPX mocks plus development project integration | Missing, invalid and expired tokens, Auth outage, admission failure, duplicate creation, empty or oversized name, owner injection, concurrent A/B requests and failed writes. Inspect responses and captured logs for synthetic canaries including rejected inputs. |
 | Colocated frontend tests with Vitest and Testing Library | Exercise component states and delayed A response after switching to B. Verify no false success or leaked fields. Inspect browser storage and build output for persistent credentials and secrets. |
 | Owner walkthrough | Sign in as A, create a name, edit it, reload and sign in again. Sign out and use Back. Sign in as B in the same browser, verify a blank profile and create a different name. Return to A and confirm its original saved value. Repeat with keyboard and narrow viewport. |
 
-Mock tests cannot prove RLS. Require real local Auth and direct Data API checks, independent code review, QA and security review. Fix blocking issues, rerun affected checks, document actual commands and results, and explain request flow to Kenny before acceptance. Track outstanding risks including access-token lifetime, local versus hosted configuration drift and future resource isolation. No paid resources, remote migrations, commits or deployment are included.
+Mock tests cannot prove RLS. Require real development project Auth and direct Data API checks, independent code review, QA and security review. Fix blocking issues, rerun affected checks, document actual commands and results, and explain request flow to Kenny before acceptance. Track outstanding risks including access-token lifetime, differences between development and future production settings and future resource isolation. No paid resources, commits or deployment are included. Remote migrations require independent CLI target verification, a dry run and explicit owner approval.
 
 Suggested future commit after review and separate authorization — `feat: add invite-only local profiles with account isolation`.
