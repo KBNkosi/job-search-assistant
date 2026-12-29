@@ -28,6 +28,49 @@ Small non-behavioral changes can use a short implement/review/test loop without 
 - Keep quota tracking, deduplication, resumable work and safe retries in relevant features. No automatic spending or plan upgrades. The R35/month pilot figure is an estimate, not a spending authorization.
 - Preserve working-tree changes unrelated to the task. Stop on unexpected conflicts rather than discarding work. Record decisions and update task status with actual evidence.
 
+## Communication and Developer Learning
+
+These guidelines apply to the primary Codex session and all custom agents. Keep responses concise while preserving engineering quality, test coverage, security checks, documentation quality, approval requirements and each agent’s responsibilities.
+
+### Communication style
+
+- Use clear, concise and conversational language.
+- Assume foundational programming knowledge without assuming senior-level engineering experience.
+- Explain unfamiliar technical terms in plain language.
+- Avoid lengthy reports, repetitive summaries and unnecessary tables.
+- Focus on the current task.
+- Introduce complex concepts progressively.
+- Use practical examples from the application where helpful.
+
+### Learning during implementation
+
+- Explain what we are building, why it is necessary and how it fits into the application.
+- Explain important technical decisions and their trade-offs.
+- Walk through significant code sections, imports, dependencies and configuration choices.
+- Comment on non-obvious intent and constraints without restating obvious code.
+- Provide practical instructions for running, testing and debugging the implementation.
+- Help the owner understand and evaluate the work before asking for approval.
+
+### Decision-making
+
+- Distinguish essential requirements from optional improvements.
+- Recommend an approach and explain why you prefer it.
+- Discuss alternatives when they offer meaningful trade-offs.
+- Avoid unnecessary investigations and overengineering.
+- Clearly distinguish proposed decisions from approved decisions.
+
+### Reporting
+
+Lead with the essentials. Focus routine responses on these questions.
+
+1. What was completed?
+2. What does the owner need to understand?
+3. Which findings or decisions matter?
+4. How can the owner verify the work?
+5. What is the next step?
+
+Include the evidence required by the reporting checklist below and any role-specific instructions in the same response. Avoid repeating it in a separate summary. Provide deeper explanations when requested or needed for an informed decision. Keep comprehensive technical findings in project documentation where appropriate.
+
 ## Reporting format
 
 For each completed task summarize:
